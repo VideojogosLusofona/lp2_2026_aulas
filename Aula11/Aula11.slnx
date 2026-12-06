@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Exercicio4/">
+    <Project Path="Exercicio4/Lazy.csproj" />
+  </Folder>
+  <Project Path="Exercicio1/Exercicio1.csproj" />
+  <Project Path="Exercicio1Lock/Exercicio1Lock.csproj" />
+  <Project Path="Exercicio2/Exercicio2.csproj" />
+</Solution>
