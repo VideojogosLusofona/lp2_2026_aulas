@@ -1,28 +1,32 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-/// <summary>
-/// The main view for our "game".
-/// </summary>
+
 public class View : MonoBehaviour, IView
 {
-    public event Action<Vector2> OnClickScreen;
+    [SerializeField]
+    private Color backgroundColor = Color.black;
+
+    public event Action<Vector2> Click;
 
     private void Start()
     {
-        Camera.main.backgroundColor = Color.black;
+        Camera.main.backgroundColor = backgroundColor;
     }
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Mouse.current?.leftButton.wasPressedThisFrame ?? false)
         {
-            // If the user clicked on the screen, determine that position in
-            // world coordinates and notify listeners so they may take some
-            // action
-            Vector2 pos = Input.mousePosition;
-            pos = Camera.main.ScreenToWorldPoint(pos);
-            OnClickScreen?.Invoke(pos);
+            Vector2 screenPosition = Mouse.current.position.ReadValue();
+
+            Vector2 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
+
+            OnClick(worldPosition);
         }
     }
+
+    protected virtual void OnClick(Vector2 pos) => Click?.Invoke(pos);
 }
+

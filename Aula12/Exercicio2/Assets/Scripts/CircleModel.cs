@@ -1,23 +1,22 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Defines the behaviour of a circle.
-/// </summary>
+
 public class CircleModel : MonoBehaviour
 {
-    [SerializeField] private float minTime = 1f;
-    [SerializeField] private float maxTime = 10f;
+    [SerializeField]
+    private float minSeconds = 1;
+    [SerializeField]
+    private float maxSeconds = 10;
 
-    private void Start()
+    private void Awake()
     {
-        StartCoroutine(SetDeadline());
+        StartCoroutine(DestroyMe());
     }
 
-    private IEnumerator SetDeadline()
+    private IEnumerator DestroyMe()
     {
-        float timeToLive = Random.Range(minTime, maxTime);
-        yield return new WaitForSeconds(timeToLive);
+        yield return new WaitForSeconds(Random.Range(minSeconds, maxSeconds));
         Destroy(gameObject);
     }
 }
