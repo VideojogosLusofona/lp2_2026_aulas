@@ -5,7 +5,7 @@ public class InstanceController : MonoBehaviour, IGameObjectFactory, IGameObject
     [SerializeField]
     private GameObject circlePrefab;
 
-    public GameObject Create()
+    public virtual GameObject Create()
     {
         GameObject newCircle = Instantiate(circlePrefab, transform);
 
@@ -28,7 +28,7 @@ public class InstanceController : MonoBehaviour, IGameObjectFactory, IGameObject
         return newCircle;
     }
 
-    public void Remove(GameObject gameObject)
+    public virtual void Remove(GameObject gameObject)
     {
         Destroy(gameObject);
     }

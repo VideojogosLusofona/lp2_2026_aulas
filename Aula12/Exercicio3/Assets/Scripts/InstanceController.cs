@@ -5,12 +5,12 @@ public class InstanceController : MonoBehaviour, IGameObjectFactory, IGameObject
     [SerializeField]
     private GameObject circlePrefab;
 
-    public GameObject Create()
+    public virtual GameObject Create()
     {
         return Instantiate(circlePrefab, transform);
     }
 
-    public void Remove(GameObject gameObject)
+    public virtual void Remove(GameObject gameObject)
     {
         Destroy(gameObject);
     }
